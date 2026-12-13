@@ -10,6 +10,13 @@ export const API_BASE_URL: string = (
   import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 ).replace(/\/+$/, '');
 
+/**
+ * Display name of the backend model, from VITE_MODEL_NAME in .env.
+ * Keep in sync with NVIDIA_MODEL in Backend/.env.
+ */
+export const MODEL_NAME: string =
+  import.meta.env.VITE_MODEL_NAME ?? 'minimaxai/minimax-m3.1-flash';
+
 const SUPPORT_REPLY_PATH = '/support/reply';
 const REQUEST_TIMEOUT_MS = 30_000;
 

@@ -11,6 +11,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import LoadingState from './LoadingState';
+import { MODEL_NAME } from '../services/support.api';
 import chatBot from '../assets/chat-bot.png';
 import type { ResponseStatus } from '../types/support';
 
@@ -129,7 +130,7 @@ export default function ResponseCard({
             <h2 id="generated-reply-heading" className="text-base font-bold text-ink sm:text-lg">
               AI Generated Reply
             </h2>
-            <p className="text-xs text-muted">Draft via minimaxai/minimax-m3.1-flash.</p>
+            <p className="text-xs text-muted">Draft via {MODEL_NAME}.</p>
           </div>
         </div>
         <StatusBadge status={status} />

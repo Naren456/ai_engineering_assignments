@@ -18,7 +18,7 @@ export const MODEL_NAME: string =
   import.meta.env.VITE_MODEL_NAME ?? 'minimaxai/minimax-m3.1-flash';
 
 const SUPPORT_REPLY_PATH = '/support/reply';
-const REQUEST_TIMEOUT_MS = 30_000;
+const REQUEST_TIMEOUT_MS = 65_000; // Backend allows the model up to 60s.
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

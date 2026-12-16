@@ -1,0 +1,45 @@
+import express from "express";
+import { env } from "./config/env.js";
+import expensesRoutes from "./routes/expenses.routes.js";
+
+const app = express();
+
+// CORS for the Vite dev frontend + deployed Vercel frontends (no extra
+// dependency needed). FRONTEND_ORIGIN pins the canonical production origin.
+const FRONTEND_ORIGIN = env.frontendOrigin;
+
+function isAllowedOrigin(origin: string | undefined): boolean {
+    if (!origin) return true;
+    return (
+        origin === FRONTEND_ORIGIN ||
+        origin === "http://localhost:5173" ||
+        /^https:\/\/[^/]+\.vercel\.app$/.test(origin)
+    );
+}
+
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    res.setHeader(
+        "Access-Control-Allow-Origin",
+        isAllowedOrigin(origin) ? (origin ?? FRONTEND_ORIGIN) : FRONTEND_ORIGIN
+    );
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(204);
+    }
+
+    return next();
+});
+
+app.use(express.json());
+
+app.get("/health", (_req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
+app.use("/expenses", expensesRoutes);
+
+export default app;
